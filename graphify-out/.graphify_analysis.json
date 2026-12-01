@@ -1,0 +1,218 @@
+{
+  "communities": {
+    "0": [
+      "agents",
+      "agents_10_điều_kiện_hoàn_thành",
+      "agents_1_vai_trò",
+      "agents_2_quy_tắc_bắt_buộc",
+      "agents_3_công_nghệ_và_quy_ước",
+      "agents_4_kiến_trúc_thư_mục",
+      "agents_5_database_và_supabase",
+      "agents_6_role_và_quyền",
+      "agents_7_trạng_thái_locker_và_iot",
+      "agents_8_giao_diện_và_trải_nghiệm",
+      "agents_9_quy_trình_làm_việc",
+      "agents_graphify"
+    ],
+    "1": [
+      "spec",
+      "spec_10_phạm_vi_triển_khai",
+      "spec_1_mục_tiêu",
+      "spec_2_công_nghệ_sử_dụng",
+      "spec_4_quy_tắc_nghiệp_vụ_chính",
+      "spec_5_kiến_trúc_tổng_thể",
+      "spec_6_cấu_trúc_thư_mục_đề_xuất",
+      "spec_7_dữ_liệu_và_phân_quyền",
+      "spec_8_mqtt_đề_xuất",
+      "spec_9_biến_môi_trường",
+      "spec_spec_md_smartlocker_app"
+    ],
+    "2": [
+      "database_smartlocker",
+      "database_smartlocker_idx_session_locker",
+      "database_smartlocker_idx_session_recipient",
+      "database_smartlocker_idx_session_shipper",
+      "database_smartlocker_idx_session_status",
+      "database_smartlocker_trading_session"
+    ],
+    "3": [
+      "database_smartlocker_account",
+      "database_smartlocker_activity_log",
+      "database_smartlocker_idx_account_role",
+      "database_smartlocker_idx_activity_account_time",
+      "database_smartlocker_role",
+      "database_smartlocker_user_profile"
+    ],
+    "4": [
+      "database_smartlocker_complaint_history",
+      "database_smartlocker_complaints",
+      "database_smartlocker_idx_complaint_account",
+      "database_smartlocker_idx_complaint_history_time",
+      "database_smartlocker_idx_complaint_status"
+    ],
+    "5": [
+      "database_smartlocker_controller_device",
+      "database_smartlocker_idx_locker_device",
+      "database_smartlocker_locker",
+      "database_smartlocker_locker_states"
+    ],
+    "6": [
+      "database_smartlocker_idx_locker_log_device_time",
+      "database_smartlocker_idx_locker_log_locker_time",
+      "database_smartlocker_idx_locker_log_type_time",
+      "database_smartlocker_locker_log"
+    ],
+    "7": [
+      "spec_3_1_người_dùng",
+      "spec_3_2_shipper",
+      "spec_3_3_admin",
+      "spec_3_vai_trò_và_chức_năng"
+    ],
+    "8": [
+      "database_smartlocker_idx_transaction_locker_time",
+      "database_smartlocker_idx_transaction_session_time",
+      "database_smartlocker_transaction_history"
+    ],
+    "9": [
+      "database_smartlocker_local_session"
+    ]
+  },
+  "cohesion": {
+    "0": 0.16666666666666666,
+    "1": 0.18181818181818182,
+    "2": 0.6,
+    "3": 0.3333333333333333,
+    "4": 0.4,
+    "5": 0.5,
+    "6": 0.5,
+    "7": 0.5,
+    "8": 0.6666666666666666,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "spec_spec_md_smartlocker_app",
+      "label": "SPEC.md — SmartLocker App",
+      "degree": 11
+    },
+    {
+      "id": "database_smartlocker_trading_session",
+      "label": "trading_session",
+      "degree": 10
+    },
+    {
+      "id": "database_smartlocker_account",
+      "label": "account",
+      "degree": 10
+    },
+    {
+      "id": "database_smartlocker_locker",
+      "label": "locker",
+      "degree": 8
+    },
+    {
+      "id": "database_smartlocker_locker_log",
+      "label": "locker_log",
+      "degree": 8
+    },
+    {
+      "id": "database_smartlocker_complaints",
+      "label": "complaints",
+      "degree": 7
+    },
+    {
+      "id": "database_smartlocker_transaction_history",
+      "label": "transaction_history",
+      "degree": 6
+    },
+    {
+      "id": "database_smartlocker_complaint_history",
+      "label": "complaint_history",
+      "degree": 4
+    },
+    {
+      "id": "spec_3_vai_trò_và_chức_năng",
+      "label": "3. Vai trò và chức năng",
+      "degree": 4
+    },
+    {
+      "id": "database_smartlocker_activity_log",
+      "label": "activity_log",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "complaints",
+      "target": "trading_session",
+      "source_files": [
+        "database/smartlocker.sql",
+        "database/smartlocker.sql"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 2 → community 4"
+    },
+    {
+      "source": "locker_log",
+      "target": "trading_session",
+      "source_files": [
+        "database/smartlocker.sql",
+        "database/smartlocker.sql"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 2 → community 6"
+    },
+    {
+      "source": "trading_session",
+      "target": "account",
+      "source_files": [
+        "database/smartlocker.sql",
+        "database/smartlocker.sql"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 2 → community 3"
+    },
+    {
+      "source": "trading_session",
+      "target": "locker",
+      "source_files": [
+        "database/smartlocker.sql",
+        "database/smartlocker.sql"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 2 → community 5"
+    },
+    {
+      "source": "transaction_history",
+      "target": "trading_session",
+      "source_files": [
+        "database/smartlocker.sql",
+        "database/smartlocker.sql"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 2 → community 8"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `SPEC.md — SmartLocker App` connect `SPEC.md — SmartLocker App` to `3. Vai trò và chức năng`?",
+      "why": "High betweenness centrality (0.057) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `3. Vai trò và chức năng` connect `3. Vai trò và chức năng` to `SPEC.md — SmartLocker App`?",
+      "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `account` connect `account` to `transaction_history`, `smartlocker.sql`, `complaints`, `locker_log`?",
+      "why": "High betweenness centrality (0.010) - this node is a cross-community bridge."
+    }
+  ]
+}

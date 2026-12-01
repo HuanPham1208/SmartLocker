@@ -1,0 +1,40 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1796137262.0871966,
+    "seen": 1796137288.5468898,
+    "ast_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "semantic_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "ast_empty": true
+  },
+  ".vscode/settings.json": {
+    "mtime": 1796134193.7914393,
+    "seen": 1796137288.5469,
+    "ast_hash": "a78538ed0de10e7a1c7a66e57c990313",
+    "semantic_hash": "a78538ed0de10e7a1c7a66e57c990313",
+    "ast_empty": true
+  },
+  "AGENTS.md": {
+    "mtime": 1796136989.4809542,
+    "seen": 1796137107.4243724,
+    "ast_hash": "b4a34643b1683ddd0ac432cfaa1e5c4a",
+    "semantic_hash": ""
+  },
+  "SPEC.md": {
+    "mtime": 1796111550.0,
+    "seen": 1796137107.424376,
+    "ast_hash": "dde779e28e30af700718f3a90b7d9b99",
+    "semantic_hash": ""
+  },
+  "database/SmartLocker Local.session.sql": {
+    "mtime": 1796134638.810284,
+    "seen": 1796137288.5469046,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "database/smartlocker.sql": {
+    "mtime": 1796136461.6897018,
+    "seen": 1796137288.5471368,
+    "ast_hash": "2b1c0a501427daaf88efd20f9f75172d",
+    "semantic_hash": "2b1c0a501427daaf88efd20f9f75172d"
+  }
+}
